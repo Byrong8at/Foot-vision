@@ -1,0 +1,14 @@
+[theme]
+base="dark"
+primaryColor="#39efaa"
+backgroundColor="#090f14"
+secondaryBackgroundColor="#161f26"
+[server]
+address="127.0.0.1"
+port=8527
+maxUploadSize=2048
+maxMessageSize=350
+fileWatcherType="none"
+[browser]
+gatherUsageStats=false
+serverAddress="127.0.0.1"

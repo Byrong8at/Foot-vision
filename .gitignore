@@ -1,0 +1,57 @@
+# Donnees locales et montages
+/medias/
+/projets/
+/exports/
+/analyses/
+*.sqlite*
+*.db
+*.mp4
+*.m4v
+*.mkv
+*.mov
+*.avi
+*.webm
+*.mpeg
+*.mpg
+*.wmv
+*.mts
+*.m2ts
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.aac
+*.flac
+
+# Essais et mesures
+/tests/
+/test_*.py
+/*_test.py
+/verify.py
+/MESURES.md
+.coverage*
+htmlcov/
+*.log
+*.tmp
+
+# Environnements et caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+node_modules/
+
+# Configuration personnelle
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/Lancer.cmd
