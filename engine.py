@@ -5,6 +5,7 @@ import base64, json, os, subprocess as sp, tempfile, time, uuid, wave
 import cv2
 import numpy as np
 from fractions import Fraction
+import sys
 
 ROOT = Path(__file__).resolve().parent
 for d in ("projets", "exports", "medias", "tests"):
@@ -13,7 +14,8 @@ cv2.setNumThreads(2)
 
 
 def run(*a):
-    return sp.check_output(list(map(str, a)), stderr=sp.PIPE, creationflags=0x08000000)
+    kwargs = {"creationflags": sp.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
+    return sp.check_output(list(map(str, a)), stderr=sp.PIPE, **kwargs)
 
 
 def probe(path):
