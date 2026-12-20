@@ -269,16 +269,25 @@ async function thumbs(){
   out.getContext("2d").drawImage(t,0,0,144,80);let img=new Image();img.src=out.toDataURL("image/jpeg",.7);$("strip").append(img)
  }t.removeAttribute("src");t.load()
 }
+// The component runs below the Streamlit app, which may have a proxy prefix.
+function mediaURL(raw){
+ const url=new URL(raw,location.href);
+ const marker=location.pathname.lastIndexOf("/component/");
+ if(marker>0 && url.origin===location.origin && url.pathname.startsWith("/media/")){
+  url.pathname=location.pathname.slice(0,marker)+url.pathname;
+ }
+ return url.href;
+}
 window.onmessage=e=>{
  if(e.source!==parent||e.data.type!=="streamlit:render")return;
- let args=e.data.args;voices=args.voices;voiceURLs=args.voiceURLs||{};
+ let args=e.data.args;voices=args.voices;voiceURLs=Object.fromEntries(Object.entries(args.voiceURLs||{}).map(([name,url])=>[name,mediaURL(url)]));
  $("voice").replaceChildren(new Option("Sans voix",""),...voices.map(n=>new Option(n.slice(11),n)));
  if(doc?.id===args.doc.id){$("voice").value=current()?.voice||"";notice(args.status||"");return}
  doc=args.doc;info=args.info;S=doc.state||{a:0,b:info.duration,name:doc.name,stops:[],mute:false};
  cv.width=info.w;cv.height=info.h;$("plane").style.aspectRatio=W()+"/"+H();$("plane").style.width="100%";
  $("spec").textContent=W()+" × "+H()+"　"+info.fps.toFixed(2)+" i/s";$("seek").max=info.duration;
  v.muted=S.mute;v.volume=.5;v.onloadedmetadata=()=>{v.currentTime=S.a;thumbs();refresh()};v.onerror=()=>notice("Erreur vidéo "+v.error?.message);
- v.src=args.url;choose("Sélection");resize()
+ v.src=mediaURL(args.url);choose("Sélection");resize()
 };
 post("componentReady",{apiVersion:1});
 
